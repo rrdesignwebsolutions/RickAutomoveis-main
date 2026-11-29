@@ -362,6 +362,17 @@ export default function Vendas() {
             WhatsApp · {PHONE_DISPLAY}
           </a>
         </div>
+        <p className="pb-6 text-center text-xs text-[#838383]">
+          Desenvolvido por{" "}
+          <a
+            href="https://ruanramosdigital.com.br/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-white transition-colors hover:text-[#ccdd8f]"
+          >
+            Ruan Ramos Digital
+          </a>
+        </p>
       </footer>
     </main>
   )
