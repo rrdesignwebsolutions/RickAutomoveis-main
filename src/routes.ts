@@ -5,6 +5,7 @@ import Estoque from "./pages/Estoque";
 import VehiclePage from "./pages/VehiclePage";
 import SobreNos from "./pages/SobreNos";
 import Contato from "./pages/Contato";
+import Vendas from "./pages/Vendas";
 import AdminLogin from "./pages/Admin/AdminLogin";
 import AdminLayout from "./pages/Admin/AdminLayout";
 import AdminDashboard from "./pages/Admin/AdminDashboard";
@@ -12,6 +13,10 @@ import AdminVehicleList from "./pages/Admin/AdminVehicleList";
 import AdminVehicleForm from "./pages/Admin/AdminVehicleForm";
 
 export const router = createBrowserRouter([
+  {
+    path: "/vendas",
+    Component: Vendas,
+  },
   {
     path: "/",
     Component: Root,
