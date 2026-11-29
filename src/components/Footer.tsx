@@ -74,6 +74,18 @@ export default function Footer() {
             Área administrativa
           </Link>
         </div>
+        <p className="mt-6 text-center text-xs" style={{ color: "#838383" }}>
+          Desenvolvido por{" "}
+          <a
+            href="https://ruanramosdigital.com.br/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold transition-colors hover:text-white"
+            style={{ color: "#ffffff" }}
+          >
+            Ruan Ramos Digital
+          </a>
+        </p>
       </div>
     </footer>
   );
