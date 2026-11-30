@@ -1,18 +1,17 @@
 import { useEffect, type ReactNode } from "react"
-
+import { Link } from "react-router"
 import Logo from "../components/Logo"
-
 import {
   ADDRESS_LINE1,
   ADDRESS_LINE2,
   PHONE_DISPLAY,
   whatsappLink,
 } from "../data/contact"
+import rickFrente from "../imports/rick frente.png"
 
-const SALES_MESSAGE =
-  "Olá, Rick! Estou procurando um seminovo e gostaria de ajuda para encontrar uma opção que combine com meu orçamento e minha necessidade."
-
-const whatsappUrl = whatsappLink(SALES_MESSAGE)
+const whatsappUrl = whatsappLink(
+  "Olá, Rick! Quero encontrar meu próximo carro. Pode me ajudar?"
+)
 
 function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -40,16 +39,8 @@ function WhatsAppButton({
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex min-h-14 items-center justify-center gap-3 rounded-md px-6 py-4 text-center text-sm font-bold transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 sm:text-base ${className}`}
-      style={{
-        background: "#25D366",
-
-        boxShadow: "0 12px 32px rgba(37, 211, 102, 0.2)",
-
-        color: "#07120b",
-
-        fontFamily: "Montserrat, sans-serif",
-      }}
+      className={`inline-flex min-h-14 items-center justify-center gap-3 rounded-md bg-[#25D366] px-6 py-4 text-center text-sm font-bold text-[#07120b] shadow-[0_12px_32px_rgba(37,211,102,0.2)] transition-all hover:-translate-y-0.5 hover:brightness-110 sm:text-base ${className}`}
+      style={{ fontFamily: "Montserrat, sans-serif" }}
     >
       <WhatsAppIcon />
       {children}
@@ -57,41 +48,10 @@ function WhatsAppButton({
   )
 }
 
-const concerns = [
-  {
-    number: "01",
-
-    title: "Medo de comprar no escuro?",
-
-    description:
-      "Converse com quem conhece cada carro e tire suas dúvidas antes de decidir.",
-  },
-
-  {
-    number: "02",
-
-    title: "Cansou de anúncio que não responde?",
-
-    description:
-      "Fale diretamente com o Rick pelo WhatsApp, sem formulário e sem enrolação.",
-  },
-
-  {
-    number: "03",
-
-    title: "Não sabe qual carro cabe na sua rotina?",
-
-    description:
-      "Conte o que você precisa e receba ajuda para comparar as opções do estoque.",
-  },
-]
-
 export default function Vendas() {
   useEffect(() => {
     const previousTitle = document.title
-
     document.title = "Encontre seu próximo seminovo | Rick Automóveis"
-
     return () => {
       document.title = previousTitle
     }
@@ -99,14 +59,14 @@ export default function Vendas() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#090a08] text-white">
-      <header className="absolute inset-x-0 top-0 z-20">
+      <header className="border-b border-white/10">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8">
           <Logo size="sm" />
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/35 px-4 py-2.5 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-[#25D366]/60 sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-xs font-semibold transition-colors hover:border-[#25D366]/60 sm:text-sm"
           >
             <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
             Fale com o Rick
@@ -114,242 +74,78 @@ export default function Vendas() {
         </div>
       </header>
 
-      <section className="relative flex min-h-[760px] items-center overflow-hidden sm:min-h-[820px]">
-        <div
-          className="absolute inset-0 bg-cover bg-[center_58%]"
-          style={{ backgroundImage: "url('/showroom.png')" }}
-          role="img"
-          aria-label="Fachada da Rick Automóveis com veículos seminovos"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#090a08] via-[#090a08]/90 to-[#090a08]/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090a08] via-transparent to-black/35" />
-
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-20 pt-36 sm:px-8 sm:pb-28 sm:pt-40">
-          <div className="max-w-3xl">
-            <p
-              className="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ccdd8f] sm:text-sm"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              <span className="h-px w-8 bg-[#ccdd8f]" />
+      <section className="relative">
+        <div className="pointer-events-none absolute right-0 top-0 h-96 w-96 rounded-full bg-[#ccdd8f]/5 blur-[100px]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-24">
+          <div>
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[#ccdd8f] sm:text-sm">
               Rick Automóveis · Itajubá - MG
             </p>
-            <h1
-              className="text-4xl font-black leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              Seu próximo carro
-              <br />
-              <span className="text-[#ccdd8f]">não precisa virar</span>
-              <br />
-              uma dor de cabeça.
+            <h1 className="text-4xl font-black leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
+              Seu próximo carro{" "}
+              <span className="text-[#ccdd8f]">está aqui.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:mt-7 sm:text-xl">
-              Comprar um seminovo dá insegurança? Fale direto com o Rick, tire
-              suas dúvidas e encontre uma opção que faça sentido para você — sem
-              pressão e sem perder tempo.
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-white/70 sm:text-xl">
+              Encontre seu seminovo e fale direto com o Rick pelo WhatsApp.
             </p>
-
-            <div className="mt-8 flex max-w-xl flex-col gap-3 sm:mt-10 sm:flex-row">
-              <WhatsAppButton className="w-full sm:w-auto">
-                Quero encontrar meu carro
-              </WhatsAppButton>
-              <a
-                href="/estoque"
-                className="inline-flex min-h-14 items-center justify-center rounded-md border border-white/25 bg-white/5 px-6 py-4 text-center text-sm font-bold text-white transition-colors hover:border-[#ccdd8f] hover:bg-white/10 sm:text-base"
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <WhatsAppButton>Falar com o Rick</WhatsAppButton>
+              <Link
+                to="/estoque"
+                className="inline-flex min-h-14 items-center justify-center gap-2 rounded-md border border-white/25 px-6 py-4 text-center text-sm font-bold transition-colors hover:border-[#ccdd8f] hover:text-[#ccdd8f] sm:text-base"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
-                Ver estoque completo
-                <span aria-hidden="true" className="ml-2 text-[#ccdd8f]">
-                  →
-                </span>
-              </a>
+                Ver estoque <span aria-hidden="true">→</span>
+              </Link>
             </div>
+            <p className="mt-7 text-sm text-white/55">
+              <span className="mr-2 text-[#ccdd8f]">✓</span>
+              Mais de 20 anos de história em Itajubá
+            </p>
+          </div>
 
-            <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-xs text-white/65 sm:text-sm">
-              <span className="inline-flex items-center gap-2">
-                <span className="text-[#ccdd8f]" aria-hidden="true">
-                  ✓
-                </span>{" "}
-                Mais de 20 anos de história
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="text-[#ccdd8f]" aria-hidden="true">
-                  ✓
-                </span>{" "}
-                Atendimento direto e próximo
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="text-[#ccdd8f]" aria-hidden="true">
-                  ✓
-                </span>{" "}
-                Estoque online atualizado
-              </span>
+          <div className="relative">
+            <div className="aspect-[3/2] overflow-hidden rounded-lg border border-white/10 bg-[#151713]">
+              <img
+                src={rickFrente}
+                alt="Rick em frente à Rick Automóveis, em Itajubá"
+                className="h-full w-full scale-125 object-cover"
+              />
+            </div>
+            <div className="absolute -bottom-4 left-4 rounded-md bg-[#ccdd8f] px-5 py-3 text-[#10120b] shadow-xl sm:left-6">
+              <p className="font-bold" style={{ fontFamily: "Montserrat, sans-serif" }}>
+                Rick Automóveis
+              </p>
+              <p className="text-xs">Seu próximo carro começa aqui.</p>
             </div>
           </div>
         </div>
-
-        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#090a08] to-transparent" />
       </section>
 
-      <section className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <section className="border-y border-white/10 bg-[#11130f]">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center">
           <div>
-            <p
-              className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#ccdd8f]"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              A gente entende
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#ccdd8f]">
+              Atendimento direto
             </p>
-            <h2
-              className="text-3xl font-black leading-tight sm:text-4xl"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              Comprar um carro é uma decisão grande.{" "}
-              <span className="text-white/45">
-                Você não precisa decidir sozinho.
-              </span>
+            <h2 className="text-2xl font-black sm:text-3xl">
+              Vamos encontrar seu carro?
             </h2>
-            <p className="mt-5 max-w-lg leading-relaxed text-white/60">
-              O carro precisa servir à sua vida — e a escolha merece conversa
-              clara. Na Rick Automóveis, você pode perguntar, comparar e
-              entender suas opções antes de dar o próximo passo.
+            <p className="mt-2 text-sm text-white/60 sm:text-base">
+              Conte ao Rick o que você procura.
             </p>
           </div>
-
-          <div className="divide-y divide-white/10 border-y border-white/10">
-            {concerns.map((concern) => (
-              <article
-                key={concern.number}
-                className="grid gap-3 py-6 sm:grid-cols-[64px_1fr] sm:gap-5 sm:py-7"
-              >
-                <span
-                  className="text-sm font-bold tracking-widest text-[#ccdd8f]"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
-                  {concern.number}
-                </span>
-                <div>
-                  <h3
-                    className="text-lg font-bold sm:text-xl"
-                    style={{ fontFamily: "Montserrat, sans-serif" }}
-                  >
-                    {concern.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/55 sm:text-base">
-                    {concern.description}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+          <WhatsAppButton className="w-full md:w-auto">
+            Chamar no WhatsApp
+          </WhatsAppButton>
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-[#10110e]">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
-          <div className="mx-auto max-w-2xl text-center">
-            <p
-              className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#ccdd8f]"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              Simples assim
-            </p>
-            <h2
-              className="text-3xl font-black sm:text-4xl"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              Do primeiro oi até o próximo destino.
-            </h2>
-            <p className="mt-4 leading-relaxed text-white/60">
-              Sem complicar. Você conversa, explica o que procura e conhece as
-              opções disponíveis.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {[
-              [
-                "01",
-                "Chame o Rick",
-                "Toque no botão e conte o que está procurando.",
-              ],
-
-              [
-                "02",
-                "Converse sem pressa",
-                "Tire dúvidas sobre os veículos e compare as opções.",
-              ],
-
-              [
-                "03",
-                "Escolha com clareza",
-                "Encontre o seminovo que combina com você.",
-              ],
-            ].map(([number, title, description]) => (
-              <article
-                key={number}
-                className="rounded-lg border border-white/10 bg-black/25 p-6 sm:p-8"
-              >
-                <span
-                  className="text-sm font-bold tracking-widest text-[#ccdd8f]"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
-                  {number}
-                </span>
-                <h3
-                  className="mt-5 text-lg font-bold"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
-                  {title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/55">
-                  {description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden px-5 py-20 sm:px-8 sm:py-28">
-        <div className="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ccdd8f]/10 blur-[100px]" />
-        <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
-          <p
-            className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#ccdd8f]"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
-          >
-            Sua próxima história pode começar aqui
-          </p>
-          <h2
-            className="text-3xl font-black leading-tight sm:text-5xl"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
-          >
-            Vamos encontrar um carro que combina com você?
-          </h2>
-          <p className="mt-5 max-w-xl leading-relaxed text-white/60">
-            Chame o Rick agora. Uma conversa pode deixar sua escolha muito mais
-            tranquila.
-          </p>
-          <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <WhatsAppButton className="w-full sm:w-auto">
-              Chamar o Rick no WhatsApp
-            </WhatsAppButton>
-            <a
-              href="/estoque"
-              className="inline-flex min-h-14 items-center justify-center rounded-md border border-white/20 px-6 py-4 text-sm font-bold text-white transition-colors hover:border-[#ccdd8f] hover:text-[#ccdd8f] sm:text-base"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              Explorar o estoque
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <footer className="border-t border-white/10 bg-black/30">
+      <footer className="bg-black/30">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 py-8 text-center sm:flex-row sm:px-8 sm:text-left">
           <div>
             <p className="text-sm font-semibold">Rick Automóveis</p>
-            <p className="mt-1 text-xs text-white/45">
+            <p className="mt-1 text-xs text-white/50">
               {ADDRESS_LINE1}, {ADDRESS_LINE2}
             </p>
           </div>
